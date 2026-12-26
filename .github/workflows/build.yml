@@ -9,10 +9,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-      - name: Setup JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -30,15 +28,9 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
-          ls -la app/build/outputs/apk/release/
-      - name: Upload Unsigned APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: digital-asan-hazri-unsigned-apk
-          path: app/build/outputs/apk/release/app-release-unsigned.apk
-      - name: Publish CI Prerelease (unsigned, for local signing)
+      - name: Publish CI Prerelease
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/release/app-release-unsigned.apk Digital-Asan-Hazri-Register-v1.4.10-unsigned.apk
-          gh release create "v1.4.10-ci" --prerelease --title "CI build v1.4.10 (unsigned — do not install)" --notes "Unsigned CI build. Signed locally before delivery; do not install this file." Digital-Asan-Hazri-Register-v1.4.10-unsigned.apk || gh release upload "v1.4.10-ci" Digital-Asan-Hazri-Register-v1.4.10-unsigned.apk --clobber
+          cp app/build/outputs/apk/release/app-release-unsigned.apk Digital-Asan-Hazri-Register-v1.4.11-unsigned.apk
+          gh release create "v1.4.11-ci" --prerelease --title "CI build v1.4.11 (unsigned)" --notes "Unsigned, signed locally, do not install." Digital-Asan-Hazri-Register-v1.4.11-unsigned.apk || gh release upload "v1.4.11-ci" Digital-Asan-Hazri-Register-v1.4.11-unsigned.apk --clobber
