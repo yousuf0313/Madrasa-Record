@@ -51,7 +51,7 @@ jobs:
           path: |
             app/build/outputs/mapping/release/mapping.txt
             app/build/outputs/mapping/release/usage.txt
-            app/build/outputs/mapping/release/seeds.txt
+            app/build/outputs/mapping/release/secrets.txt
             app/build/outputs/mapping/release/configuration.txt
           if-no-files-found: ignore
 
@@ -59,9 +59,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/release/app-release-unsigned.apk Digital-Asan-Hazri-Register-v1.4.8-unsigned.apk
-          gh release create "v1.4.8-ci" --prerelease \
-            --title "CI build v1.4.8 (unsigned — do not install)" \
-            --notes "Unsigned CI build. Signed locally with the project keystore before delivery; do not install this file." \
-            Digital-Asan-Hazri-Register-v1.4.8-unsigned.apk \
-          || gh release upload "v1.4.8-ci" Digital-Asan-Hazri-Register-v1.4.8-unsigned.apk --clobber
+          cp app/build/outputs/apk/release/app-release-unsigned.apk Digital-Asan-Hazri-Register-v1.4.9-unsigned.apk
+          gh release create "v1.4.9-ci" --prerelease \
+            --title "CI build v1.4.9 (unsigned — do not install)" \
+            --notes "Unsigned CI build. Signed locally before delivery; do not install this file." \
+            Digital-Asan-Hazri-Register-v1.4.9-unsigned.apk \
+          || gh release upload "v1.4.9-ci" Digital-Asan-Hazri-Register-v1.4.9-unsigned.apk --clobber
