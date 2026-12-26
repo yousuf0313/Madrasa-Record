@@ -21,7 +21,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      # The project travels as one zip (browser upload route); extract it here.
       - name: Extract Project
         run: |
           unzip -o madrasa-project.zip -d .
@@ -56,16 +55,13 @@ jobs:
             app/build/outputs/mapping/release/configuration.txt
           if-no-files-found: ignore
 
-      # Retrieval route (same as Easy Chat): the unsigned APK is attached to a
-      # clearly-marked CI prerelease so it can be downloaded and signed locally
-      # with the project keystore. Official releases are published separately.
       - name: Publish CI Prerelease (unsigned, for local signing)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/release/app-release-unsigned.apk Digital-Asan-Hazri-Register-v1.4.7-unsigned.apk
-          gh release create "v1.4.7-ci" --prerelease \
-            --title "CI build v1.4.7 (unsigned — do not install)" \
-            --notes "Unsigned CI build of the Gradle migration. This APK is signed locally with the project keystore before delivery; do not install this file." \
-            Digital-Asan-Hazri-Register-v1.4.7-unsigned.apk \
-          || gh release upload "v1.4.7-ci" Digital-Asan-Hazri-Register-v1.4.7-unsigned.apk --clobber
+          cp app/build/outputs/apk/release/app-release-unsigned.apk Digital-Asan-Hazri-Register-v1.4.8-unsigned.apk
+          gh release create "v1.4.8-ci" --prerelease \
+            --title "CI build v1.4.8 (unsigned — do not install)" \
+            --notes "Unsigned CI build. Signed locally with the project keystore before delivery; do not install this file." \
+            Digital-Asan-Hazri-Register-v1.4.8-unsigned.apk \
+          || gh release upload "v1.4.8-ci" Digital-Asan-Hazri-Register-v1.4.8-unsigned.apk --clobber
